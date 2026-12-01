@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kolokvij 1 - 2025/26 | Kompletna banka pitanja (LMS-NG)</title>
+    <style>
+        :root {
+            --tvz-blue: #00457c;
+            --lms-bg: #f4f6f9;
+            --card-bg: #ffffff;
+            --info-bg: #f8f9fa;
+            --question-bg: #e7f3f5;
+            --border-color: #dee2e6;
+            --text-main: #212529;
+            --text-muted: #6c757d;
+            --correct-bg: #d4edda;
+            --correct-border: #28a745;
+            --wrong-bg: #f8d7da;
+            --wrong-border: #dc3545;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--lms-bg);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.5;
+        }
+
+        .navbar {
+            background-color: #ffffff;
+            border-bottom: 3px solid var(--tvz-blue);
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .tvz-circle {
+            background-color: var(--tvz-blue);
+            color: white;
+            font-weight: 800;
+            font-size: 18px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            letter-spacing: 0.5px;
+        }
+
+        .tvz-title {
+            font-size: 14px;
+            color: var(--tvz-blue);
+            line-height: 1.2;
+        }
+
+        .tvz-title strong {
+            display: block;
+            font-size: 15px;
+        }
+
+        .timer-box {
+            background: var(--info-bg);
+            border: 1px solid var(--border-color);
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: var(--tvz-blue);
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 24px auto;
+            padding: 0 16px;
+        }
+
+        .quiz-header {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .quiz-header h1 {
+            margin: 0 0 16px 0;
+            font-size: 22px;
+            color: var(--tvz-blue);
+        }
+
+        .meta-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .meta-table th, .meta-table td {
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            text-align: left;
+        }
+
+        .meta-table th {
+            background-color: var(--info-bg);
+            width: 220px;
+            font-weight: 600;
+        }
+
+        .question-row {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+            align-items: flex-start;
+        }
+
+        .q-info {
+            width: 170px;
+            flex-shrink: 0;
+            background-color: var(--info-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 12px;
+            font-size: 13px;
+        }
+
+        .q-info h3 {
+            margin: 0 0 8px 0;
+            font-size: 15px;
+            color: var(--text-main);
+        }
+
+        .q-info .q-num {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .q-status, .q-points {
+            margin-bottom: 6px;
+            color: var(--text-muted);
+        }
+
+        .q-content {
+            flex-grow: 1;
+            background-color: var(--question-bg);
+            border: 1px solid #bee5eb;
+            border-radius: 4px;
+            padding: 18px 20px;
+        }
+
+        .q-text {
+            font-size: 15px;
+            margin-bottom: 14px;
+            font-weight: 500;
+        }
+
+        pre.sql-block {
+            background-color: #ffffff;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            padding: 12px 14px;
+            font-family: "Consolas", "Monaco", "Courier New", monospace;
+            font-size: 13px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            margin: 10px 0;
+            color: #1e293b;
+        }
+
+        .result-table {
+            border-collapse: collapse;
+            background: #ffffff;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 12.5px;
+            margin: 12px 0 16px 0;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .result-table th {
+            background-color: #e9ecef;
+            border: 1px solid #adb5bd;
+            padding: 5px 10px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .result-table td {
+            border: 1px solid #dee2e6;
+            padding: 4px 10px;
+        }
+
+        .result-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .prompt-label {
+            font-size: 13.5px;
+            color: #495057;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 8px 12px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.55);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .option-item:hover {
+            background: rgba(255, 255, 255, 0.95);
+            border-color: #b8daff;
+        }
+
+        .option-item input[type="radio"] {
+            margin-top: 4px;
+            cursor: pointer;
+        }
+
+        .option-body {
+            flex-grow: 1;
+            font-size: 14px;
+        }
+
+        .option-item.correct-answer {
+            background-color: var(--correct-bg) !important;
+            border-color: var(--correct-border) !important;
+        }
+
+        .option-item.wrong-answer {
+            background-color: var(--wrong-bg) !important;
+            border-color: var(--wrong-border) !important;
+        }
+
+        .feedback-box {
+            margin-top: 14px;
+            padding: 10px 14px;
+            border-radius: 4px;
+            font-size: 13.5px;
+            display: none;
+        }
+
+        .feedback-correct {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+
+        .feedback-wrong {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+
+        .feedback-neutral {
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+        }
+
+        .controls-bar {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .btn:hover { opacity: 0.9; }
+        .btn-primary { background-color: var(--tvz-blue); color: white; }
+        .btn-secondary { background-color: #6c757d; color: white; }
+
+        .options-panel {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 14px;
+        }
+
+        .tables-flex {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 768px) {
+            .question-row { flex-direction: column; }
+            .q-info { width: 100%; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo-area">
+        <div class="tvz-circle">TVZ</div>
+        <div class="tvz-title">
+            <strong>TEHNIČKO VELEUČILIŠTE U ZAGREBU</strong>
+            ZAGREB UNIVERSITY OF APPLIED SCIENCES | LMS-NG
+        </div>
+    </div>
+    <div class="timer-box" id="timerDisplay">Vrijeme: 00:00</div>
+</div>
+
+<div class="container">
+    <div class="quiz-header">
+        <h1>Kolokvij 1 - 2025/26 (Kompletna banka svih jedinstvenih pitanja)</h1>
+        <table class="meta-table">
+            <tr>
+                <th>Stanje</th>
+                <td id="quizState">U tijeku</td>
+            </tr>
+            <tr>
+                <th>Započeto</th>
+                <td id="startTime">-</td>
+            </tr>
+            <tr>
+                <th>Utrošeno vrijeme</th>
+                <td id="elapsedTime">-</td>
+            </tr>
+            <tr>
+                <th>Ocjena</th>
+                <td id="finalGrade">Još nije ocijenjeno (Maksimalno 78,00 bodova — 45 pitanja)</td>
+            </tr>
+        </table>
+    </div>
+
+    <div id="quizContainer"></div>
+
+    <div class="controls-bar">
+        <div class="options-panel">
+            <label><input type="checkbox" id="negativeMarking" checked> Primijeni negativne bodove (-25% za netočan odgovor, 0 za "Ne znam")</label>
+        </div>
+        <div>
+            <button class="btn btn-secondary" onclick="resetQuiz()">Poništi i pokušaj ponovo</button>
+            <button class="btn btn-primary" onclick="submitQuiz()">Završi pokušaj i ocijeni</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const questions = [
+    {
+        id: 1,
+        points: 1.00,
+        text: "U kojem je stanju transakcija nakon što je obavljena njezina posljednja operacija?",
+        options: [
+            { label: "a.", text: "Aktivna (active)" },
+            { label: "b.", text: "Potvrđena (committed)" },
+            { label: "c.", text: "Ne znam", isIdk: true },
+            { label: "d.", text: "Djelomično završena (partially committed)" },
+            { label: "e.", text: "Neispravna (failed)" }
+        ],
+        correct: 3,
+        explanation: "Nakon izvršavanja posljednje operacije, transakcija ulazi u stanje <strong>Djelomično završena (partially committed)</strong> prije nego što se promjene trajno zapišu na disk (committed)."
+    },
+    {
+        id: 2,
+        points: 1.00,
+        text: `<pre class="sql-block">DECLARE kur CURSOR FOR
+SELECT imeKlijent, prezimeKlijent FROM klijent
+JOIN mjesto ON pbrKlijent=pbrMjesto NATURAL JOIN zupanija
+WHERE nazivZupanija='Grad Zagreb';</pre>je ispravna deklaracija kursora.`,
+        options: [
+            { label: "a.", text: "Netočno" },
+            { label: "b.", text: "Točno" },
+            { label: "c.", text: "Ne znam", isIdk: true }
+        ],
+        correct: 1,
+        explanation: "<strong>Točno.</strong> Sintaksa <code>DECLARE naziv_kursora CURSOR FOR SELECT ...;</code> sadrži ispravan <code>SELECT</code> upit s <code>FROM</code> klauzulom."
+    },
+    {
+        id: 3,
+        points: 3.00,
+        text: `Za prikaz podataka prema slici odabrati točno CTE rješenje.
+        <table class="result-table">
+            <thead>
+                <tr><th>sifOdjel</th><th>nazivOdjel</th><th>sifNadOdjel</th><th>suma_sati</th><th>std_sati</th><th>br_naloga</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>2</td><td>Limarija</td><td>1</td><td>342</td><td>2.65</td><td>62</td></tr>
+                <tr><td>3</td><td>Elektrika</td><td>1</td><td>290</td><td>2.71</td><td>53</td></tr>
+                <tr><td>4</td><td>Vulkanizacija</td><td>1</td><td>225</td><td>2.76</td><td>45</td></tr>
+                <tr><td>5</td><td>Optika</td><td>1</td><td>101</td><td>2.13</td><td>19</td></tr>
+                <tr><td>6</td><td>Mehanika</td><td>1</td><td>309</td><td>2.54</td><td>54</td></tr>
+                <tr><td>11</td><td>Elektropokretači</td><td>3</td><td>37</td><td>2.67</td><td>6</td></tr>
+                <tr><td>13</td><td>Klima</td><td>3</td><td>128</td><td>2.85</td><td>25</td></tr>
+                <tr><td>14</td><td>Alarmi</td><td>3</td><td>58</td><td>3.05</td><td>11</td></tr>
+                <tr><td>15</td><td>Skladište</td><td>4</td><td>160</td><td>2.17</td><td>25</td></tr>
+                <tr><td>16</td><td>Balansiranje</td><td>4</td><td>26</td><td>3.31</td><td>5</td></tr>
+                <tr><td>17</td><td>Zamjena guma</td><td>4</td><td>37</td><td>2.73</td><td>6</td></tr>
+                <tr><td>19</td><td>Balansiranje guma</td><td>5</td><td>130</td><td>2.99</td><td>27</td></tr>
+                <tr><td>20</td><td>Amortizeri</td><td>5</td><td>31</td><td>2.41</td><td>6</td></tr>
+                <tr><td>22</td><td>Mulde</td><td>5</td><td>228</td><td>2.83</td><td>41</td></tr>
+                <tr><td>24</td><td>Laki motori</td><td>6</td><td>114</td><td>2.76</td><td>25</td></tr>
+                <tr><td>26</td><td>Teški motori</td><td>6</td><td>24</td><td>2.55</td><td>4</td></tr>
+                <tr><td>27</td><td>Kvačila</td><td>6</td><td>37</td><td>2.06</td><td>5</td></tr>
+            </tbody>
+        </table>`,
+        options: [
+            {
+                label: "a.",
+                code: `WITH agr AS
+ (SELECT r.sifOdjel, SUM(n.OstvareniSatiRada) AS suma_sati,
+  ROUND(STD(n.OstvareniSatiRada),2) AS std_sati, COUNT(*) AS br_naloga
+  FROM nalog n NATURAL JOIN radnik r
+  GROUP BY r.sifOdjel
+  HAVING COUNT(*) > 5 OR SUM(n.OstvareniSatiRada) BETWEEN 20 AND 50 )
+SELECT a.sifOdjel, o.nazivOdjel, o.sifNadOdjel, a.suma_sati, a.std_sati, a.br_naloga
+FROM agr a NATURAL JOIN odjel o
+GROUP BY r.sifOdjel
+ORDER BY 1 ;`
+            },
+            {
+                label: "b.",
+                code: `WITH agr AS
+ (SELECT r.sifOdjel, SUM(n.OstvareniSatiRada) AS suma_sati,
+  ROUND(STD(n.OstvareniSatiRada),2) AS std_sati, COUNT(*) AS br_naloga
+  FROM nalog n NATURAL JOIN radnik r
+  GROUP BY r.sifOdjel
+  HAVING COUNT(*) > 5 OR SUM(n.OstvareniSatiRada) BETWEEN 20 AND 50 )
+SELECT a.sifOdjel, o.nazivOdjel, o.sifNadOdjel, a.suma_sati, a.std_sati, a.br_naloga
+FROM agr a NATURAL JOIN odjel o
+ORDER BY 1 ;`
+            },
+            {
+                label: "c.",
+                code: `WITH agr AS
+ (SELECT r.sifOdjel, SUM(n.OstvareniSatiRada) AS suma_sati,
+  ROUND(STD(n.OstvareniSatiRada),2) AS std_sati, COUNT(*) AS br_naloga
+  FROM nalog n NATURAL JOIN radnik r
+  GROUP BY r.sifOdjel
+  HAVING COUNT(*) > 5 OR SUM(n.OstvareniSatiRada) BETWEEN 20 AND 50 )
+SELECT o.sifOdjel, o.nazivOdjel, o.sifNadOdjel, a.suma_sati, a.std_sati, a.br_naloga
+FROM agr a RIGHT JOIN odjel o ON a.sifOdjel=o.sifOdjel
+ORDER BY 1 ;`
+            },
+            { label: "d.", text: "Ne znam", isIdk: true },
+            {
+                label: "e.",
+                code: `WITH agr AS
+ (SELECT r.sifOdjel, SUM(n.OstvareniSatiRada) AS suma_sati,
+  ROUND(STD(n.OstvareniSatiRada),2) AS std_sati, COUNT(*) AS br_naloga
+  FROM nalog n NATURAL JOIN radnik r
+  GROUP BY r.sifOdjel, o.nazivOdjel
+  HAVING COUNT(*) > 5 OR SUM(n.OstvareniSatiRada) BETWEEN 20 AND 50 )
+SELECT a.sifOdjel, o.nazivOdjel, o.sifNadOdjel, a.suma_sati, a.std_sati, a.br_naloga
+FROM agr a NATURAL JOIN odjel o
+ORDER BY 1 ;`
+            }
+        ],
+        correct: 1,
+        explanation: "Opcija <strong>b</strong> je točna: CTE ispravno grupira po <code>r.sifOdjel</code>, a vanjski upit spaja <code>agr</code> i <code>odjel</code> putem <code>NATURAL JOIN</code> bez suvišnog <code>GROUP BY</code> i bez <code>RIGHT JOIN</code> koji bi prikazao odjele s NULL vrijednostima."
+    },
+    {
+        id: 4,
+        points: 2.00,
+        text: `Koje je od ponuđenih ispravno rješenje zadatka?<br><br>
+        U bazi <em>studenti</em> transakcija mora svim studentima ažurirati ime na način da mu dodaje razmak i prvo slovo prezimena s točkom. Nakon toga postavlja prezime na mala slova.<br>
+        Prvu radnju potvrditi, drugu opovrgnuti.`,
+        options: [
+            {
+                label: "a.",
+                code: `SET autocommit=0;
+BEGIN WORK;
+UPDATE studenti SET ime = CONCAT(ime, ' ', LEFT(prezime, 1), '.');
+SAVEPOINT tocka;
+UPDATE studenti SET prezime = LOWER(prezime);
+ROLLBACK TO tocka;
+COMMIT;
+SET autocommit=1;`
+            },
+            {
+                label: "b.",
+                code: `SET autocommit=0;
+BEGIN WORK;
+UPDATE studenti SET prezime = LOWER(prezime);
+SAVEPOINT tocka;
+UPDATE studenti SET ime = CONCAT(ime, ' ', LEFT(prezime, 1), '.');
+ROLLBACK TO tocka;
+COMMIT;
+SET autocommit=1;`
+            },
+            { label: "c.", text: "Ne znam", isIdk: true },
+            {
+                label: "d.",
+                code: `SET autocommit=1;
+BEGIN WORK;
+UPDATE studenti SET ime = CONCAT(ime, ' ', LEFT(prezime, 1), '.');
+SAVEPOINT tocka;
+UPDATE studenti SET prezime = LOWER(prezime);
+ROLLBACK TO tocka;
+COMMIT;
+SET autocommit=1;`
+            },
+            {
+                label: "e.",
+                code: `SET autocommit=0;
+BEGIN WORK;
+UPDATE studenti SET ime = CONCAT(ime, ' ', LEFT(prezime, 1), '.');
+SAVEPOINT tocka;
+UPDATE studenti SET ime = LOWER(prezime);
+ROLLBACK TO tocka;
+COMMIT;
+SET autocommit=1;`
+            }
+        ],
+        correct: 0,
+        explanation: "Opcija <strong>a</strong> ispravno isključuje <code>autocommit=0</code>, ažurira <code>ime</code>, postavlja <code>SAVEPOINT tocka</code>, ažurira <code>prezime</code> na mala slova, opovrgava drugu radnju s <code>ROLLBACK TO tocka</code> te potvrđuje prvu s <code>COMMIT</code>."
+    },
+    {
+        id: 5,
+        points: 3.00,
+        text: "Odabrati SQL koji za svaki id kolegija prikazuje: id kolegija, broj ispita za svaku ocjenu kao i sveukupnu prosječnu ocjenu kolegija i standardnu devijaciju.",
+        options: [
+            {
+                label: "a.",
+                code: `SELECT o.idKolegij,
+COUNT(CASE WHEN o.ocjena=1 THEN 900 ELSE NULL END) AS OC_1,
+SUM(CASE WHEN o.ocjena=2 THEN 1 ELSE 0 END) AS OC_2,
+SUM(CASE WHEN o.ocjena=3 THEN 1 ELSE 0 END) AS OC_3,
+COUNT(CASE WHEN o.ocjena=4 THEN TRUE ELSE NULL END) OC_4,
+SUM(CASE WHEN o.ocjena=5 THEN 5 ELSE 0 END) AS OC_5,
+ROUND(AVG(o.ocjena), 2) AS AVG_kolegija,
+ROUND(STD(o.ocjena), 2) AS STD_kolegija
+FROM ocjene o
+GROUP BY o.idKolegij;`
+            },
+            {
+                label: "b.",
+                code: `SELECT o.idKolegij,
+COUNT(CASE WHEN o.ocjena=1 THEN 900 ELSE FALSE END) AS OC_1,
+SUM(CASE WHEN o.ocjena=2 THEN 1 ELSE 0 END) AS OC_2,
+SUM(CASE WHEN o.ocjena=3 THEN 1 ELSE 0 END) AS OC_3,
+COUNT(CASE WHEN o.ocjena=4 THEN 1 ELSE NULL END) OC_4,
+SUM(CASE WHEN o.ocjena=5 THEN 1 ELSE 0 END) AS OC_5,
+ROUND(AVG(o.ocjena), 2) AS AVG_kolegija,
+ROUND(STD(o.ocjena), 2) AS STD_kolegija
+FROM ocjene o
+GROUP BY o.idKolegij;`
+            },
+            {
+                label: "c.",
+                code: `SELECT o.idKolegij,
+COUNT(CASE WHEN o.ocjena=1 THEN 900 ELSE NULL END) AS OC_1,
+SUM(CASE WHEN o.ocjena=2 THEN 1 ELSE 0 END) AS OC_2,
+SUM(CASE WHEN o.ocjena=3 THEN 1 ELSE 0 END) AS OC_3,
+COUNT(CASE WHEN o.ocjena=4 THEN TRUE ELSE 'NULL' END) OC_4,
+SUM(CASE WHEN o.ocjena=5 THEN 1 ELSE 0 END) AS OC_5,
+ROUND(AVG(o.ocjena), 2) AS AVG_kolegija,
+ROUND(STD(o.ocjena), 2) AS STD_kolegija
+FROM ocjene o
+GROUP BY o.idKolegij;`
+            },
+            {
+                label: "d.",
+                code: `SELECT o.idKolegij,
+COUNT(CASE WHEN o.ocjena=1 THEN '900' ELSE NULL END) AS OC_1,
+SUM(CASE WHEN o.ocjena=2 THEN 1 ELSE 0 END) AS OC_2,
+SUM(CASE WHEN o.ocjena=3 THEN 1 ELSE 0 END) AS OC_3,
+COUNT(CASE WHEN o.ocjena=4 THEN FALSE ELSE NULL END) OC_4,
+SUM(CASE WHEN o.ocjena=5 THEN 1 ELSE 0 END) AS OC_5,
+ROUND(AVG(o.ocjena), 2) AS AVG_kolegija,
+ROUND(STD(o.ocjena), 2) AS STD_kolegija
+FROM ocjene o
+GROUP BY o.idKolegij;`
+            },
+            { label: "e.", text: "Ne znam", isIdk: true }
+        ],
+        correct: 3,
+        explanation: "Opcija <strong>d</strong> je točna: <code>COUNT(...)</code> broji sve ne-<code>NULL</code> vrijednosti (uključujući string <code>'900'</code> i <code>FALSE</code>), dok <code>ELSE NULL</code> osigurava da se ostali redci ne broje."
+    },
+    {
+        id: 6,
+        points: 2.00,
+        text: `Koje od ponuđenih je rješenje zadatka?<br><br>
+        Napisati proceduru koja će ispisati minimalnu, maksimalnu i prosječnu ocjenu za zadani naziv kolegija.`,
+        options: [
+            { label: "a.", text: "Ne znam", isIdk: true },
+            {
+                label: "b.",
+                code: `DELIMITER //
+DROP PROCEDURE prebrojiIspiteZaKolegij //
+CREATE PROCEDURE prebrojiIspiteZaKolegij (IN naziv VARCHAR(50))
+BEGIN
+  SELECT MIN(o.ocjena), MAX(o.ocjena), AVG(o.ocjena) INTO mini, maksi, prosj
+  FROM ocjene o JOIN kolegiji k ON o.idKolegij = k.id WHERE k.naziv = naziv;
+  SELECT mini, maksi, prosj;
+END //
+DELIMITER ;`
+            },
+            {
+                label: "c.",
+                code: `DELIMITER //
+CREATE PROCEDURE prebrojiIspiteZaKolegij (IN naziv VARCHAR(50), OUT mini INT, OUT maksi INT, OUT prosj DECIMAL(5,2))
+BEGIN
+  SELECT MIN(o.ocjena) INTO mini, MAX(o.ocjena) INTO maxi, AVG(o.ocjena) INTO prosj
+  FROM ocjene o JOIN kolegiji k ON o.idKolegij = k.id
+  WHERE k.naziv = naziv;
+END //
+DELIMITER ;`
+            },
+            {
+                label: "d.",
+                code: `DELIMITER //
+CREATE PROCEDURE prebrojiIspiteZaKolegij (IN naziv VARCHAR(50), OUT mini INT, OUT maksi INT, OUT prosj DECIMAL(5,2))
+BEGIN
+  SELECT MIN(o.ocjena), MAX(o.ocjena), AVG(o.ocjena) INTO mini, maksi, prosj
+  FROM ocjene o JOIN kolegiji k ON o.idKolegij = k.id WHERE k.naziv = naziv;
+END //
+DELIMITER ;`
+            },
+            {
+                label: "e.",
+                code: `DELIMITER //
+CREATE PROCEDURE prebrojiIspiteZaKolegij (IN naziv VARCHAR(50))
+BEGIN
+  DECLARE mini INT; DECLARE maksi INT; DECLARE prosj DECIMAL(5,2);
+  SELECT MIN(o.ocjena), MAX(o.ocjena), AVG(o.ocjena) INTO mini, maksi, prosj
+  FROM ocjene o JOIN kolegiji k ON o.idKolegij = k.id
+  WHERE k.naziv = naziv;
+  SELECT mini, maksi, prosj;
+END //
+DELIMITER ;`
+            }
+        ],
+        correct: 4,
+        explanation: "Opcija <strong>e</strong> je jedina sintaktički i funkcionalno potpuna: deklarira lokalne varijable (<code>DECLARE</code>), dohvaća vrijednosti u njih i na kraju ih ispisuje naredbom <code>SELECT mini, maksi, prosj;</code>."
+    },
+    {
+        id: 7,
+        points: 1.00,
+        text: "Varijable koje počinju znakom @:",
+        options: [
+            { label: "a.", text: "Vrijede samo unutar trenutne sesije" },
+            { label: "b.", text: "Ne znam", isIdk: true },
+            { label: "c.", text: "Takvim se varijablama naknadno ne može mijenjati vrijednost" },
+            { label: "d.", text: "Vrijede samo unutar bloka (pohranjenog zadatka)" },
+            { label: "e.", text: "Vrijede u svim sesijama" }
+        ],
+        correct: 0,
+        explanation: "Korisnički definirane varijable (<code>@varijabla</code>) vezane su uz korisničku sesiju i <strong>vrijede samo unutar trenutne sesije</strong>."
+    },
+    {
+        id: 8,
+        points: 4.00,
+        text: `Što je potrebno napisati na crtu za slijedeći slučaj:<br><br>
+        Napisati proceduru koja će svim kvarovima koji su imali manje od 10 odrađenih naloga, smanjiti broj radnika (tablica KVAR) samo ako je postojeći broj radnika veći od 1.<br>
+        Procedura mora vratiti broj n-torki koje je dohvatila i obradila.<br>
+        Zadatak riješiti pomoću kursora. Napisati primjer poziva procedure.
+        <pre class="sql-block">DELIMITER //
+DROP PROCEDURE IF EXISTS korigiraj_radnik;
+CREATE PROCEDURE korigiraj_radnik()
+BEGIN
+    DECLARE c_sif, dohvaceno, smanjeno INT;
+    DECLARE flag BOOL DEFAULT FALSE;
+    DECLARE kurs CURSOR FOR _______________________
+    DECLARE CONTINUE HANDLER FOR NOT FOUND SET flag=TRUE;
+    SET smanjeno = 0;
+    OPEN kurs;
+    SELECT FOUND_ROWS() INTO dohvaceno;
+    petlja: LOOP
+        FETCH kurs INTO c_sif;
+        IF flag=TRUE THEN
+            LEAVE petlja;
+        END IF;
+        UPDATE kvar SET brojRadnika = brojRadnika - 1 WHERE sifKvar = c_sif;
+        SET smanjeno = smanjeno+1;
+    END LOOP;
+    CLOSE kurs;
+    SELECT dohvaceno AS dohvaceno_rezultata,
+           smanjeno AS smanjeni_br_radnika;
+END; //
+DELIMITER ;
+/*Poziv procedure*/
+CALL korigiraj_radnik();</pre>`,
+        options: [
+            {
+                label: "a.",
+                code: `SELECT sifKvar
+FROM nalog
+WHERE sifKvar IN (SELECT sifKvar FROM kvar WHERE brojRadnika > 1)
+GROUP BY sifKvar
+HAVING COUNT(*) < 10;`
+            },
+            {
+                label: "b.",
+                code: `SELECT sifKvar
+FROM nalog
+WHERE sifKvar IN (SELECT sifKvar HAVING brojRadnika > 1)
+GROUP BY sifKvar
+HAVING COUNT(*) < 10;`
+            },
+            { label: "c.", text: "Ništa od navedenog" },
+            { label: "d.", text: "Ne znam", isIdk: true },
+            {
+                label: "e.",
+                code: `SELECT sifKvar
+FROM nalog
+WHERE COUNT(*) < 10 AND brojRadnika > 1)
+GROUP BY sifKvar;`
+            }
+        ],
+        correct: 0,
+        explanation: "Opcija <strong>a</strong> ispravno filtrira kvarove s <code>brojRadnika > 1</code> putem podupita u <code>WHERE</code> klauzuli, grupira po <code>sifKvar</code> i uzima one s manje od 10 naloga putem <code>HAVING COUNT(*) < 10</code>."
+    },
+    {
+        id: 9,
+        points: 2.00,
+        text: `Što će vratiti slijedeći SELECT upit?
+        <pre class="sql-block">SELECT NULLIF(IFNULL(0,1),2);</pre>`,
+        options: [
+            { label: "a.", text: "2" },
+            { label: "b.", text: "0" },
+            { label: "c.", text: "Ne znam", isIdk: true },
+            { label: "d.", text: "NULL" },
+            { label: "e.", text: "1" }
+        ],
+        correct: 1,
+        explanation: "<code>IFNULL(0, 1)</code> vraća <code>0</code> jer 0 nije <code>NULL</code>. Zatim <code>NULLIF(0, 2)</code> uspoređuje 0 i 2; budući da nisu jednaki, vraća prvi argument, odnosno <strong>0</strong>."
+    },
+    {
+        id: 10,
+        points: 1.00,
+        text: `Što je potrebno napisati na crtu kako bi procedura za kvar sa zadanom šifrom vraćala vrijednost atributa <code>satiKvar</code>?
+        <pre class="sql-block">DROP PROCEDURE dohvatiSatiKvar;
+DELIMITER //
+___________________________________
+BEGIN
+  SELECT satiKvar INTO k FROM kvar WHERE kvar.sifKvar=k;
+END //
+DELIMITER ;</pre>`,
+        options: [
+            { label: "a.", text: "CREATE PROCEDURE dohvatiSatiKvar (INOUT k INT)" },
+            { label: "b.", text: "CREATE OR REPLACE PROCEDURE dohvatiSatiKvar (IN k INT)" },
+            { label: "c.", text: "Ne znam", isIdk: true },
+            { label: "d.", text: "CREATE PROCEDURE dohvatiSatiKvar (IN k INT)" },
+            { label: "e.", text: "CREATE PROCEDURE dohvatiSatiKvar (k INT)" }
+        ],
+        correct: 0,
+        explanation: "Budući da se parametar <code>k</code> koristi i kao ulazni uvjet (<code>WHERE kvar.sifKvar = k</code>) i za spremanje povratne vrijednosti (<code>INTO k</code>), mora biti deklariran kao <strong><code>INOUT k INT</code></strong>."
+    },
+    {
+        id: 11,
+        points: 2.00,
+        text: `<pre class="sql-block">SET @x=-99999;
+SELECT IF(@x>0, IF(@x>99999, 'veliki', 'mali'), 'negativni');</pre>Ispis SELECT upita dati će:`,
+        options: [
+            { label: "a.", text: "Ispis 'negativni'" },
+            { label: "b.", text: "Pogrešku" },
+            { label: "c.", text: "Ne znam", isIdk: true },
+            { label: "d.", text: "Ispis 'mali'" },
+            { label: "e.", text: "Ispis 'veliki'" }
+        ],
+        correct: 0,
+        explanation: "Uvjet <code>@x > 0</code> za <code>-99999</code> nije zadovoljen, pa se izvršava treći argument vanjske funkcije <code>IF</code>, što daje <strong>Ispis 'negativni'</strong>."
+    },
+    {
+        id: 12,
+        points: 3.00,
+        text: `Izraditi upit uz korištenje CTE-a koji će po kvartalima i klijentima sadržavati podatke prema slici (sort po kvartalu i šifri klijenta). ODABRATI TOČAN ODGOVOR!
+        <table class="result-table">
+            <thead>
+                <tr><th>kvartal</th><th>sifKlijent</th><th>br_naloga</th><th>pros_sati</th><th>sum_sati</th><th>imeKlijent</th><th>prezimeKlijent</th><th>jmbgKlijent</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td>1145</td><td>1</td><td>7.0000</td><td>7</td><td>Jurica</td><td>Bašić</td><td>0207988361605</td></tr>
+                <tr><td>1</td><td>1159</td><td>1</td><td>6.0000</td><td>6</td><td>Katarina</td><td>Dobrina</td><td>1502988330169</td></tr>
+                <tr><td>1</td><td>1172</td><td>2</td><td>5.5000</td><td>11</td><td>Ninoslav</td><td>Novak</td><td>0704987383309</td></tr>
+                <tr><td>1</td><td>1173</td><td>2</td><td>2.5000</td><td>5</td><td>Gordan</td><td>Boršić</td><td>1902980334016</td></tr>
+                <tr><td>1</td><td>1180</td><td>1</td><td>9.0000</td><td>9</td><td>Iva</td><td>Mioč</td><td>2801988340008</td></tr>
+                <tr><td>1</td><td>1197</td><td>2</td><td>6.5000</td><td>13</td><td>Dominik</td><td>Hacek</td><td>0804988306801</td></tr>
+                <tr><td>1</td><td>1202</td><td>1</td><td>2.0000</td><td>2</td><td>Perica</td><td>Mikulec</td><td>0704987340304</td></tr>
+                <tr><td>1</td><td>1222</td><td>3</td><td>5.6667</td><td>17</td><td>Dragutin</td><td>Ladišić</td><td>1212987391826</td></tr>
+                <tr><td>1</td><td>1253</td><td>1</td><td>9.0000</td><td>9</td><td>Božidar</td><td>Cetto</td><td>2005988330205</td></tr>
+                <tr><td>1</td><td>1259</td><td>4</td><td>6.0000</td><td>24</td><td>Ljiljana</td><td>Bulić</td><td>1907987383304</td></tr>
+            </tbody>
+        </table>`,
+        options: [
+            {
+                label: "a.",
+                code: `WITH x1 AS
+ (SELECT quarter(datPrimitkaNalog) as kvartal, sifKlijent, count(*) as br_naloga,
+  AVG(OstvareniSatiRada) as pros_sati, SUM(OstvareniSatiRada) as sum_sati
+  FROM nalog
+  GROUP BY quarter(datPrimitkaNalog), sifKlijent)
+SELECT a.*, k.imeKlijent, k.prezimeKlijent, k.jmbgKlijent
+FROM klijent k JOIN x1 a ON k.sifKlijent = a.sifKlijent
+ORDER BY 1, 2;`
+            },
+            {
+                label: "b.",
+                code: `WITH x1 AS
+ (SELECT quarter(datPrimitkaNalog) as kvartal, sifKlijent, count(*) as br_naloga,
+  AVG(OstvareniSatiRada) as pros_sati, SUM(OstvareniSatiRada) as sum_sati
+  FROM nalog )
+SELECT a.*, k.imeKlijent, k.prezimeKlijent, k.jmbgKlijent
+FROM klijent k JOIN x1 a ON k.sifKlijent = a.sifKlijent
+GROUP BY QUARTER(datPrimitkaNalog), sifKlijent
+ORDER BY 1, 2;`
+            },
+            {
+                label: "c.",
+                code: `WITH x1 AS
+ (SELECT quarter(datPrimitkaNalog) as kvartal, k.sifKlijent, count(*) as br_naloga,
+  AVG(OstvareniSatiRada) as pros_sati, SUM(OstvareniSatiRada) as sum_sati
+  FROM nalog JOIN klijent k ON k.sifKlijent = nalog.sifKlijent
+  GROUP BY quarter(datPrimitkaNalog), sifKlijent)
+SELECT * FROM x1;`
+            },
+            { label: "d.", text: "Ne znam", isIdk: true },
+            {
+                label: "e.",
+                code: `CTE x1 AS
+ (SELECT quarter(datPrimitkaNalog) as kvartal, sifKlijent, count(*) as br_naloga,
+  AVG(OstvareniSatiRada) as pros_sati, SUM(OstvareniSatiRada) as sum_sati
+  FROM nalog
+  GROUP BY quarter(datPrimitkaNalog), sifKlijent)
+SELECT a.*, k.imeKlijent, k.prezimeKlijent, k.jmbgKlijent
+FROM klijent k JOIN x1 a ON k.sifKlijent = a.sifKlijent
+ORDER BY 1, 2;`
+            }
+        ],
+        correct: 0,
+        explanation: "Opcija <strong>a</strong> ispravno koristi ključnu riječ <code>WITH</code>, grupira podatke unutar CTE-a, spaja s tablicom <code>klijent</code> te sortira po kvartalu i šifri klijenta (<code>ORDER BY 1, 2</code>)."
+    },
+    {
+        id: 13,
+        points: 1.00,
+        text: "Vezano uz funkcije, koja od sljedećih tvrdnji NIJE ispravna?",
+        options: [
+            { label: "a.", text: "Ne znam", isIdk: true },
+            { label: "b.", text: "Ključna riječ RETURN vraća varijablu kao podatak (izlaz) iz funkcije." },
+            { label: "c.", text: "Funkcija može čitati iz i pisati u varijable definirane u sesiji." },
+            { label: "d.", text: "Funkcija može primiti podatke preko ulaznog parametra." },
+            { label: "e.", text: "Pohranjena funkcija može direktno vratiti set rezultata." }
+        ],
+        correct: 4,
+        explanation: "Pohranjena funkcija (Stored Function) u MySQL-u vraća isključivo jednu skalarnu vrijednost (<code>RETURNS tip</code>) i <strong>ne može direktno vratiti set rezultata</strong> (to rade pohranjene procedure)."
+    },
+    {
+        id: 14,
+        points: 1.00,
+        text: "Vezano uz transakcije, koja je od sljedećih tvrdnji ispravna?",
+        options: [
+            { label: "a.", text: "Transakcije se mogu ugnježđivati." },
+            { label: "b.", text: "Transakcija može biti samo djelomično provedena i to je njeno očekivano stanje." },
+            { label: "c.", text: "Ne znam", isIdk: true },
+            { label: "d.", text: "InnoDB je storage engine koji ne podržava transakcije." },
+            { label: "e.", text: "Transakcije ne podržavaju opoziv (rollback) DDL naredbi." }
+        ],
+        correct: 4,
+        explanation: "DDL naredbe (<code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>) izazivaju implicitni <code>COMMIT</code> u MySQL-u, stoga <strong>transakcije ne podržavaju opoziv (rollback) DDL naredbi</strong>."
+    },
+    {
+        id: 15,
+        points: 1.00,
+        text: `<pre class="sql-block">DECLARE kur CURSOR FOR SELECT imeKlijent, prezimeKlijent;</pre>je ispravna deklaracija kursora.`,
+        options: [
+            { label: "a.", text: "Netočno" },
+            { label: "b.", text: "Ne znam", isIdk: true },
+            { label: "c.", text: "Točno" }
+        ],
+        correct: 0,
+        explanation: "<strong>Netočno.</strong> Upit unutar kursora referencira stupce <code>imeKlijent, prezimeKlijent</code> bez navedene <code>FROM</code> klauzule i tablice."
+    },
+    {
+        id: 16,
+        points: 3.00,
+        text: "Odabrati SQL koji za svaki id kolegija prikazuje: id kolegija, broj ispita za svaku ocjenu kao i sveukupnu prosječnu ocjenu kolegija i standardnu devijaciju. (Varijanta 2)",
+        options: [
+            {
+                label: "a.",
+                code: `SELECT o.idKolegij,
+COUNT(CASE WHEN o.ocjena=1 THEN '123' ELSE NULL END) AS OC_1,
+SUM(CASE WHEN o.ocjena=2 THEN 1 ELSE 0 END) AS OC_2,
+SUM(CASE WHEN o.ocjena=3 THEN 1 ELSE 0 END) AS OC_3,
+COUNT(CASE WHEN o.ocjena=4 THEN TRUE ELSE NULL END) OC_4,
+COUNT(CASE WHEN o.ocjena=5 THEN TRUE ELSE NULL END) OC_5,
+ROUND(AVG(o.ocjena), 2) AS AVG_kolegija,
+ROUND(STD(o.ocjena), 2) AS STD_kolegija
+FROM ocjene o
+GROUP BY o.idKolegij;`
+            },
+            {
+                label: "b.",
+                code: `SELECT o.idKolegij,
+COUNT(CASE WHEN o.ocjena=1 THEN '123' ELSE 'NULL' END) AS OC_1,
+SUM(CASE WHEN o.ocjena=2 THEN 2 ELSE 0 END) AS OC_2,
+SUM(CASE WHEN o.ocjena=3 THEN 3 ELSE 0 END) AS OC_3,
+COUNT(CASE WHEN o.ocjena=4 THEN TRUE ELSE 'NULL' END) OC_4,
+COUNT(CASE WHEN o.ocjena=5 THEN TRUE ELSE 'NULL' END) OC_5,
+ROUND(AVG(o.ocjena), 2) AS AVG_kolegija,
+ROUND(STD(o.ocjena), 2) AS STD_kolegija
+FROM ocjene o
+GROUP BY o.idKolegij;`
+            },
+            {
+                label: "c.",
+                code: `SELECT o.idKolegij,
+COUNT(CASE WHEN o.ocjena=1 THEN '123' ELSE NULL END) AS OC_1,
+AVG(CASE WHEN o.ocjena=2 THEN 1 ELSE 0 END) AS OC_2,
+AVG(CASE WHEN o.ocjena=3 THEN 1 ELSE 0 END) AS OC_3,
+COUNT(CASE WHEN o.ocjena=4 THEN 400 ELSE NULL END) OC_4,
+COUNT(CASE WHEN o.ocjena=5 THEN 500 ELSE NULL END) OC_5,
+ROUND(AVG(o.ocjena), 2) AS AVG_kolegija,
+ROUND(STD(o.ocjena), 2) AS STD_kolegija
+FROM ocjene o
+GROUP BY o.idKolegij;`
+            },
+            { label: "d.", text: "Ne znam", isIdk: true },
+            {
+                label: "e.",
+                code: `SELECT o.idKolegij,
+COUNT(CASE WHEN o.ocjena=1 THEN '123' ELSE 'NULL' END) AS OC_1,
+SUM(CASE WHEN o.ocjena=2 THEN 1 ELSE 0 END) AS OC_2,
+SUM(CASE WHEN o.ocjena=3 THEN 1 ELSE 0 END) AS OC_3,
+COUNT(CASE WHEN o.ocjena=4 THEN TRUE ELSE 'NULL' END) OC_4,
+COUNT(CASE WHEN o.ocjena=5 THEN TRUE ELSE 'NULL' END) OC_5,
+ROUND(AVG(o.ocjena), 2) AS AVG_kolegija,
+ROUND(STD(o.ocjena), 2) AS STD_kolegija
+FROM ocjene o
+GROUP BY o.idKolegij;`
+            }
+        ],
+        correct: 0,
+        explanation: "Opcija <strong>a</strong> ispravno koristi <code>ELSE NULL</code> kod funkcije <code>COUNT</code> te <code>SUM(... THEN 1 ELSE 0)</code> za ocjene 2 i 3."
+    },
+    {
+        id: 17,
+        points: 1.00,
+        text: "Ako je potrebno napisati deklaraciju procedure koja vraća razliku između maksimalnih koeficijenata plaće za dva zadana odjela, koji od odgovora NIJE ispravan?",
+        options: [
+            { label: "a.", text: "CREATE PROCEDURE vratiRazliku (IN sif1 INT, IN sif2 INT)" },
+            { label: "b.", text: "Ne znam", isIdk: true },
+            { label: "c.", text: "CREATE PROCEDURE vratiRazliku (sif1 INT, sif2 INT, OUT razlika INT)" },
+            { label: "d.", text: "CREATE PROCEDURE vratiRazliku (IN sif1 INT, IN sif2 INT, OUT razlika INT)" },
+            { label: "e.", text: "CREATE PROCEDURE vratiRazliku (sif1 INT, sif2 INT, razlika INT)" }
+        ],
+        correct: 4,
+        explanation: "U MySQL-u parametri bez navedenog smjera automatski postaju <code>IN</code> parametri. Opcija <strong>e</strong> ima <code>razlika INT</code> bez ključne riječi <code>OUT</code> (ili <code>INOUT</code>), pa ne može vratiti izračunatu razliku kroz izlazni parametar."
+    },
+    // --- NOVA PITANJA IZ DODANIH DOKUMENATA ---
+    {
+        id: 18,
+        points: 2.00,
+        text: "Koja od idućih tvrdnji vezana uz kursore je točna?",
+        options: [
+            { label: "a.", text: "Kursori značajno ubrzavaju obradu podataka kada se radi o ažuriranju jedne tablice u bazi." },
+            { label: "b.", text: "U jednom čitanju (FETCH) kursor omogućava dohvat jednog ili više zapisa iz rezultata SELECT upita." },
+            { label: "c.", text: "Kursor omogućava dohvat pojedinog zapisa iz rezultata SELECT upita." },
+            { label: "d.", text: "Preporuka je da kursor čita sve atribute iz tablice ili pogleda za slučaj da ti podatci zatrebaju za obradu podataka (najčešće u LOOP petlji)." },
+            { label: "e.", text: "Ne znam", isIdk: true }
+        ],
+        correct: 2,
+        explanation: "Kursor (pokazivač) prolazi kroz skup rezultata redak po redak i <strong>omogućava dohvat pojedinog zapisa iz rezultata SELECT upita</strong> pomoću naredbe <code>FETCH</code>."
+    },
+    {
+        id: 19,
+        points: 2.00,
+        text: "Koja od idućih tvrdnji vezana uz kursore NIJE točna?",
+        options: [
+            { label: "a.", text: "Kursor funkcionira kao pokazivač na trenutnu n-torku u rezultatu SELECT upita." },
+            { label: "b.", text: "Deklaracija kursora služi za definiranje skupa podataka kroz koji će se kursorom iterativno prolaziti." },
+            { label: "c.", text: "Treba izbjegavati korištenje kursora u slučajevima ako se može napisati SQL upit koji odjednom obrađuje sve potrebne zapise." },
+            { label: "d.", text: "Važno je deklarirati kursor na početku procedure / funkcije, odnosno odmah nakon deklaracije lokalnih varijabli, conditiona i handlera." },
+            { label: "e.", text: "Ne znam", isIdk: true }
+        ],
+        correct: 3,
+        explanation: "U MySQL-u redoslijed deklaracija je strogo propisan: prvo idu varijable i <code>CONDITION</code>, zatim <strong>kursori (<code>CURSOR</code>)</strong>, a tek na kraju <code>HANDLER</code>-i (dakle kursor se deklarira <em>prije</em> handlera, a ne nakon njih)."
+    },
+    {
+        id: 20,
+        points: 2.00,
+        text: "Koja od idućih tvrdnji vezana uz kursore je ispravna?",
+        options: [
+            { label: "a.", text: "Kursore nije potrebno koristiti kada u svakoj iteraciji dohvata n-torke postoji potreba za obradom zapisa u više tablica" },
+            { label: "b.", text: "Kursori ubrzavaju obradu podataka ako se radi o ažuriranju nad jednom tablicom u bazi" },
+            { label: "c.", text: "Preporuča se da kursor čita sve atribute iz tablice u bazi podataka na koju se odnosi za slučaj da ti podatci zatrebaju za obradu podataka (najčešće u LOOP petlji)" },
+            { label: "d.", text: "Kursor je objekt baze podataka koji omogućava dohvat pojedinog zapisa iz rezultata SELECT upita" },
+            { label: "e.", text: "Ne znam", isIdk: true }
+        ],
+        correct: 3,
+        explanation: "<strong>Kursor je objekt baze podataka koji omogućava dohvat pojedinog zapisa iz rezultata SELECT upita</strong>. Ostale tvrdnje su netočne (kursori usporavaju obradu u odnosu na skupne SQL naredbe i čitaju samo potrebne atribute)."
+    },
+    {
+        id: 21,
+        points: 1.00,
+        text: `<pre class="sql-block">DECLARE kursor CURSOR FOR SELECT pbrMjesto, nazivMjesto FROM mjesto WHERE mjesto.sifZupanija=zadanaZupanija;</pre>je točna deklaracija kursora.`,
+        options: [
+            { label: "a.", text: "Netočno" },
+            { label: "b.", text: "Točno" },
+            { label: "c.", text: "Ne znam", isIdk: true }
+        ],
+        correct: 1,
+        explanation: "<strong>Točno.</strong> Deklaracija sadrži sve obvezne dijelove (<code>DECLARE naziv CURSOR FOR SELECT ... FROM ... WHERE ...;</code>)."
+    },
+    {
+        id: 22,
+        points: 1.00,
+        text: `<pre class="sql-block">DECLARE kur_name CURSOR FOR SELECT sifOdjel, nazivOdjel WHERE sifNadOdjel = 1 ORDER BY 1;</pre>je točna deklaracija kursora.`,
+        options: [
+            { label: "a.", text: "Točno" },
+            { label: "b.", text: "Netočno" },
+            { label: "c.", text: "Ne znam", isIdk: true }
+        ],
+        correct: 1,
+        explanation: "<strong>Netočno.</strong> Nedostaje ključna riječ <code>FROM</code> i naziv tablice (<code>odjel</code>) iz koje se dohvaćaju atributi."
+    },
+    {
+        id: 23,
+        points: 1.00,
+        text: `<pre class="sql-block">DECLARE kursor CURSOR FOR SELECT nazivMjesto FROM mjesto WHERE mjesto.sifZupanija=zadanaZupanija;</pre>je ispravna deklaracija kursora.`,
+        options: [
+            { label: "a.", text: "Točno" },
+            { label: "b.", text: "Netočno" },
+            { label: "c.", text: "Ne znam", isIdk: true }
+        ],
+        correct: 0,
+        explanation: "<strong>Točno.</strong> Sintaksa <code>SELECT nazivMjesto FROM mjesto WHERE ...</code> je potpuno ispravna."
+    },
+    {
+        id: 24,
+        points: 1.00,
+        text: "Varijable koje se definiraju unutar tijela pohranjenog zadatka, a nemaju ispred svog naziva oznaku @:",
+        options: [
+            { label: "a.", text: "Sve varijable prije svog naziva moraju imati oznaku @" },
+            { label: "b.", text: "Vrijede u svim sesijama" },
+            { label: "c.", text: "Vrijede unutar trenutne sesije" },
+            { label: "d.", text: "Vrijede unutar bloka (pohranjenog zadatka)" },
+            { label: "e.", text: "Ne znam", isIdk: true }
+        ],
+        correct: 3,
+        explanation: "Lokalne varijable deklarirane naredbom <code>DECLARE</code> unutar <code>BEGIN ... END</code> bloka nemaju prefiks <code>@</code> i <strong>vrijede isključivo unutar tog bloka (pohranjenog zadatka)</strong>."
+    },
+    {
+        id: 25,
+        points: 2.00,
+        text: "Vezano uz funkcije, koja od sljedećih tvrdnji NIJE ispravna?",
+        options: [
+            { label: "a.", text: "Pohranjene funkcije mogu se backupirati zajedno s bazom." },
+            { label: "b.", text: "Funkcija može vratiti podatke preko parametra." },
+            { label: "c.", text: "Funkcija može primiti podatke preko parametra." },
+            { label: "d.", text: "Funkcija ne smije imati ime kao neka već ugrađena funkcija u MySQL-u." },
+            { label: "e.", text: "Ne znam", isIdk: true }
+        ],
+        correct: 1,
+        explanation: "Pohranjene funkcije u MySQL-u podržavaju isključivo ulazne (<code>IN</code>) parametre i rezultat vraćaju naredbom <code>RETURN</code> — <strong>ne mogu vratiti podatke preko OUT/INOUT parametra</strong>."
+    },
+    {
+        id: 26,
+        points: 2.00,
+        text: "Naredba <code>ROLLBACK TO SAVEPOINT</code>:",
+        options: [
+            { label: "a.", text: "Izaziva pogrešku jer se drugi dio transakcije (nakon točke pohranjivanja) ne smije izvršiti" },
+            { label: "b.", text: "Izvršava opoziv svih naredbi nakon imenovane točke pohranjivanja" },
+            { label: "c.", text: "Izvršava opoziv svih naredbi ispred imenovane točke pohranjivanja" },
+            { label: "d.", text: "Izaziva pogrešku jer treba prekinuti trenutnu sesiju" },
+            { label: "e.", text: "Ne znam", isIdk: true }
+        ],
+        correct: 1,
+        explanation: "<code>ROLLBACK TO SAVEPOINT naziv_tocke</code> poništava sve promjene napravljene <strong>nakon</strong> postavljene točke pohranjivanja, dok promjene prije nje ostaju aktivne u transakciji."
+    },
+    {
+        id: 27,
+        points: 2.00,
+        text: "Vezano uz transakcije, koja je od sljedećih tvrdnji točna?",
+        options: [
+            { label: "a.", text: "Transakcija može raditi samo s globalnim varijablama." },
+            { label: "b.", text: "MyISAM je storage engine koji podržava transakcije." },
+            { label: "c.", text: "Kada se paralelno izvršava dvije ili više transakcija, njihov učinak mora biti jednak kao da su se izvršavale jedna iza druge." },
+            { label: "d.", text: "Cjelovitost izvođenja transakcije osigurava se postavljanjem vrijednosti varijable autocommit na 1." },
+            { label: "e.", text: "Ne znam", isIdk: true }
+        ],
+        correct: 2,
+        explanation: "To je temeljno svojstvo <strong>izoliranosti (Isolation / serijalizabilnosti)</strong> iz ACID načela: paralelno izvođenje transakcija mora dati isti konačni učinak kao njihovo serijsko izvođenje."
+    },
+    {
+        id: 28,
+        points: 2.00,
+        text: '„Svaka jedinica posla provedena nad bazom podataka mora biti provedena u cijelosti ili ne smije biti provedena uopće“ načelo je:',
+        options: [
+            { label: "a.", text: "Funkcija i procedura" },
+            { label: "b.", text: "Pohranjenih zadataka" },
+            { label: "c.", text: "Procedura i Transakcija" },
+            { label: "d.", text: "Transakcija" },
+            { label: "e.", text: "Ne znam", isIdk: true }
+        ],
+        correct: 3,
+        explanation: "Riječ je o svojstvu <strong>atomičnosti (Atomicity — „sve ili ništa“)</strong> koje definira <strong>transakcije</strong>."
+    },
+    {
+        id: 29,
+        points: 1.00,
+        text: "Koja naredba osigurava da više SQL naredbi predstavlja jednu transakciju?",
+        options: [
+            { label: "a.", text: "SET AUTOCOMMIT = 0;" },
+            { label: "b.", text: "SET AUTOCOMMIT = 1;" },
+            { label: "c.", text: "COMMIT;" },
+            { label: "d.", text: "ROLLBACK;" },
+            { label: "e.", text: "Ne znam", isIdk: true }
+        ],
+        correct: 0,
+        explanation: "Postavljanjem <code>SET AUTOCOMMIT = 0;</code> isključuje se automatsko potvrđivanje svake pojedinačne naredbe, čime se više uzastopnih SQL naredbi grupira u jednu transakciju do poziva <code>COMMIT</code> ili <code>ROLLBACK</code>."
+    },
+    {
+        id: 30,
+        points: 2.00,
+        text: "Koja je od sljedećih tvrdnji vezana uz pohranjene zadatke ispravna?",
+        options: [
+            { label: "a.", text: "Pohranjena procedura ne može se napisati bez promjene pretpostavljene (defaultne) vrijednosti delimitera" },
+            { label: "b.", text: "Pohranjena funkcija ne može vratiti set rezultata" },
+            { label: "c.", text: "Pohranjene procedure ne mogu se backupirati zajedno s bazom" },
+            { label: "d.", text: "Pohranjena funkcija ne može čitati iz varijabli koje su definirane u sesiji" },
+            { label: "e.", text: "Ne znam", isIdk: true }
+        ],
+        correct: 1,
+        explanation: "<strong>Pohranjena funkcija ne može vratiti set rezultata</strong> (vraća isključivo jednu skalarnu vrijednost putem <code>RETURN</code>). Procedura od jedne naredbe može se napisati i bez promjene delimitera."
+    },
+    {
+        id: 31,
+        points: 3.00,
+        text: `Što će ispisati naredba
+        <pre class="sql-block">SELECT obradi('...Ovo je neki string...');</pre>
+        ako je funkcija <code>obradi</code> definirana na sljedeći način:
+        <pre class="sql-block">DELIMITER //
+DROP FUNCTION IF EXISTS obradi //
+CREATE FUNCTION obradi(i_string VARCHAR(255)) RETURNS VARCHAR(255)
+DETERMINISTIC
+BEGIN
+  DECLARE i INT DEFAULT 1;
+  DECLARE trenutniZnak CHAR(1) DEFAULT "";
+  DECLARE noviString VARCHAR(255) DEFAULT "";
+
+  REPEAT
+    SET trenutniZnak = MID(i_string,i,1);
+    IF ( (i%2 = 0) AND (trenutniZnak REGEXP '[a-z]') ) THEN
+      SET noviString = CONCAT(noviString, LCASE(trenutniZnak));
+    ELSEIF ( (i%2 = 1) AND (trenutniZnak REGEXP '[a-z]') ) THEN
+      SET noviString = CONCAT(noviString, UCASE(trenutniZnak));
+    ELSE
+      SET noviString = CONCAT(noviString, MID(i_string,i,1));
+    END IF;
+    SET i = i + 1;
+  UNTIL i > LENGTH(i_string)
+  END REPEAT;
+
+  SET noviString = CONCAT('XxX',noviString,'XxX');
+  RETURN noviString;
+END //
+DELIMITER ;</pre>`,
+        options: [
+            { label: "a.", text: "XxX XxX" },
+            { label: "b.", text: "XxX...OVO JE NEKI STRING...XxX" },
+            { label: "c.", text: "...Ovo je neki string..." },
+            { label: "d.", text: "XxX...oVo jE NeKi sTrInG...XxX" },
+            { label: "e.", text: "XxX...OvO Je nEkI StRiNg...XxX" },
+            { label: "f.", text: "Pogrešku" },
+            { label: "g.", text: "Ne znam", isIdk: true }
+        ],
+        correct: 3,
+        explanation: "Indeks <code>i</code> kreće od 1 (<code>1:'.', 2:'.', 3:'.', 4:'O'(parno->'o'), 5:'v'(neparno->'V'), 6:'o'(parno->'o'), 7:' ', 8:'j'(parno->'j'), 9:'e'(neparno->'E')...</code>). Na parnim pozicijama slova postaju mala (<code>LCASE</code>), a na neparnim velika (<code>UCASE</code>), uz prefiks i sufiks <code>XxX</code>: <strong><code>XxX...oVo jE NeKi sTrInG...XxX</code></strong>."
+    },
+    {
+        id: 32,
+        points: 1.00,
+        text: `Neka je funkcija <code>funkc</code> deklarirana na sljedeći način:
+        <pre class="sql-block">CREATE FUNCTION funkc (var INT) RETURNS VARCHAR(50)</pre>
+        Koji je ispravan poziv funkcije <code>funkc</code>?`,
+        options: [
+            { label: "a.", text: "CALL funkc(123);" },
+            { label: "b.", text: "SELECT funkc('123');" },
+            { label: "c.", text: "SELECT funkc(123);" },
+            { label: "d.", text: "SELECT funkc(123,@a);" },
+            { label: "e.", text: "Ne znam", isIdk: true }
+        ],
+        correct: 2,
+        explanation: "Funkcija prima jedan cjelobrojni parametar (<code>INT</code>) i poziva se unutar SQL izraza naredbom <strong><code>SELECT funkc(123);</code></strong>."
+    },
+    {
+        id: 33,
+        points: 2.00,
+        text: `Koje od ponuđenih je rješenje zadatka?<br><br>
+        U bazi <em>studenti</em>: Napisati funkciju koja za zadani identifikator smjera računa ukupan broj studenata na njemu upisanih u zadanoj godini, odnosno vraća sljedeću poruku:<br>
+        <code>"Smjer NAZIV_SMJERA ima upisanih N studenata."</code>`,
+        options: [
+            {
+                label: "a.",
+                code: `DROP FUNCTION IF EXISTS Broj;
+DELIMITER //
+CREATE FUNCTION Broj(idS INT(11), god INT) RETURNS VARCHAR(200)
+DETERMINISTIC
+BEGIN
+  DECLARE brStud INT;
+  DECLARE nazivS VARCHAR(50);
+  DECLARE tekst VARCHAR(200);
+
+  SELECT smjerovi.naziv, COUNT(smjerovi.id) INTO nazivS, brStud FROM smjerovi
+  JOIN studenti ON smjerovi.id = studenti.idSmjer
+  WHERE smjerovi.id = idS AND YEAR(datumUpisa) = god;
+
+  SET tekst = CONCAT('Smjer ', nazivS,' ima upisanih ', brStud, ' studenata.');
+  RETURN tekst;
+END; //
+DELIMITER ;
+SELECT Broj(1,2012);`
+            },
+            {
+                label: "b.",
+                code: `DROP FUNCTION IF EXISTS Broj;
+DELIMITER //
+CREATE FUNCTION Broj(idS INT(11)) RETURNS VARCHAR(200)
+DETERMINISTIC
+BEGIN
+  DECLARE brStud INT;
+  DECLARE nazivS VARCHAR(50);
+  DECLARE tekst VARCHAR(200);
+
+  SELECT smjerovi.naziv, COUNT(smjerovi.id) INTO nazivS, brStud FROM smjerovi
+  JOIN studenti ON smjerovi.id = studenti.idSmjer
+  WHERE smjerovi.id = idS
+  GROUP BY smjerovi.naziv;
+
+  SET tekst = CONCAT('Smjer ', nazivS,' ima upisanih ', brStud, ' studenata.');
+  RETURN tekst;
+END; //
+DELIMITER ;
+SELECT Broj(1,2012);`
+            },
+            { label: "c.", text: "Ništa od navedenog" },
+            {
+                label: "d.",
+                code: `DROP FUNCTION IF EXISTS Broj;
+DELIMITER //
+CREATE FUNCTION Broj(idS INT(11), god INT, OUT tekst VARCHAR(200))
+DETERMINISTIC
+BEGIN
+  DECLARE brStud INT;
+  DECLARE nazivS VARCHAR(50);
+  DECLARE tekst VARCHAR(200);
+
+  SELECT smjerovi.naziv, SUM(smjerovi.id) INTO nazivS, brStud FROM smjerovi
+  JOIN studenti ON smjerovi.id = studenti.idSmjer
+  WHERE smjerovi.id = idS AND DATE(datumUpisa) = god
+  GROUP BY smjerovi.naziv;
+
+  SET tekst = CONCAT('Smjer ', nazivS,' ima upisanih ', brStud, ' studenata.');
+  RETURN tekst;
+END; //
+DELIMITER ;
+SELECT Broj(1,2012);`
+            },
+            { label: "e.", text: "Ne znam", isIdk: true }
+        ],
+        correct: 0,
+        explanation: "Opcija <strong>a</strong> ispravno prima oba ulazna parametra (<code>idS</code> i <code>god</code>), filtrira godinu upisa funkcijom <code>YEAR(datumUpisa) = god</code>, prebrojava zapise i vraća oblikovani tekst."
+    },
+    {
+        id: 34,
+        points: 1.00,
+        text: `Neka je procedura <code>proc</code> deklarirana na sljedeći način:
+        <pre class="sql-block">CREATE PROCEDURE proc (IN sif INT, OUT naziv VARCHAR(50))</pre>
+        Koji je točan poziv procedure <code>proc</code>?`,
+        options: [
+            { label: "a.", text: "SELECT proc (21, @b);" },
+            { label: "b.", text: "CALL proc (21, @b);" },
+            { label: "c.", text: "CALL proc (21, 'nekiString');" },
+            { label: "d.", text: "CALL proc ('nekiID', @b);" },
+            { label: "e.", text: "Ne znam", isIdk: true }
+        ],
+        correct: 1,
+        explanation: "Procedure se pozivaju naredbom <code>CALL</code>, prvi argument mora biti <code>INT</code> (<code>21</code>), a drugi mora biti sesijska varijabla (<code>@b</code>) u koju će se spremiti <code>OUT</code> rezultat."
+    },
+    {
+        id: 35,
+        points: 1.00,
+        text: "Koja od navedenog NIJE prednost pogleda (view-a)?",
+        options: [
+            { label: "a.", text: "Pogled omogućava jednostavnu zaštitu podataka od čitanja tj. ograničavanje pristupa podacima." },
+            { label: "b.", text: "Pogled može sadržavati izvorne atribute iz tablica a isto tako i izračunate / agregirane vrijednosti." },
+            { label: "c.", text: "Pogled značajno ubrzava proces izvršavanja SQL upita." },
+            { label: "d.", text: "Pogled omogućava pojednostavljenje složenih upita krajnjem korisniku." },
+            { label: "e.", text: "Ne znam", isIdk: true }
+        ],
+        correct: 2,
+        explanation: "Pogled (<code>VIEW</code>) je spremljeni upit (virtualna tablica) i sam po sebi <strong>ne ubrzava značajno izvršavanje SQL upita</strong> (za razliku od indeksa ili materijaliziranih pogleda)."
+    },
+    {
+        id: 36,
+        points: 1.00,
+        text: "Koja od tvrdnji vezana uz poglede nije točna?",
+        options: [
+            { label: "a.", text: "Nad pogledima se mogu postavljati SELECT upiti koji se odnose isključivo na projekciju podataka ali nikako ne i na selekciju podataka." },
+            { label: "b.", text: "U nekim slučajevima izvor podataka za pogled ne moraju biti tablice." },
+            { label: "c.", text: "Pogledi se mogu backupirati zajedno s bazom podataka." },
+            { label: "d.", text: "Budući da je pogled dinamički objekt, podaci koje sadrži nisu duplicirano pohranjeni u bazi podataka." },
+            { label: "e.", text: "Ne znam", isIdk: true }
+        ],
+        correct: 0,
+        explanation: "Nad pogledima se normalno mogu izvoditi i <strong>projekcija</strong> (odabir stupaca) i <strong>selekcija</strong> (filtriranje redaka pomoću <code>WHERE</code> klauzule)."
+    },
+    {
+        id: 37,
+        points: 1.00,
+        text: "Koji od navedenih nije algoritam dobivanja rezultata upita kod pogleda (view-a)?",
+        options: [
+            { label: "a.", text: "MERGE" },
+            { label: "b.", text: "AGREGATE" },
+            { label: "c.", text: "TEMPTABLE" },
+            { label: "d.", text: "UNDEFINED" },
+            { label: "e.", text: "Ne znam", isIdk: true }
+        ],
+        correct: 1,
+        explanation: "U MySQL-u postoje tri algoritma za <code>CREATE VIEW</code>: <code>UNDEFINED</code>, <code>MERGE</code> i <code>TEMPTABLE</code>. <strong>AGREGATE</strong> ne postoji."
+    },
+    {
+        id: 38,
+        points: 2.00,
+        text: "Transakcija vraća ime, prezime i plaću radnika koji pripadaju odjelu sa šifrom 20 i pri tome <strong>ne dopušta</strong> drugim sesijama / transakcijama <strong>izmjenu</strong> tih podataka, ali <strong>čitanje istih dopušta</strong>. Koja od ponuđenih transakcija nudi rješenje zadatka?",
+        options: [
+            {
+                label: "a.",
+                code: `BEGIN WORK;
+  SELECT imeRadnik, prezimeRadnik, KoefPlaca*IznosOsnovice FROM radnik
+  WHERE sifOdjel= 20 FOR UPDATE;
+COMMIT WORK;`
+            },
+            {
+                label: "b.",
+                code: `BEGIN WORK;
+  SELECT imeRadnik, prezimeRadnik, KoefPlaca*IznosOsnovice FROM radnik
+  WHERE sifOdjel= 20 LOCK FOR WRITE;
+COMMIT WORK;`
+            },
+            {
+                label: "c.",
+                code: `BEGIN WORK;
+  SELECT imeRadnik, prezimeRadnik, KoefPlaca*IznosOsnovice FROM radnik
+  WHERE sifOdjel= 20 LOCK IN UPDATE MODE;
+COMMIT WORK;`
+            },
+            {
+                label: "d.",
+                code: `BEGIN WORK;
+  SELECT imeRadnik, prezimeRadnik, KoefPlaca*IznosOsnovice FROM radnik
+  WHERE sifOdjel= 20 LOCK IN SHARE MODE;
+COMMIT WORK;`
+            },
+            { label: "e.", text: "Ne znam", isIdk: true }
+        ],
+        correct: 3,
+        explanation: "Dijeljeno zaključavanje (<strong><code>LOCK IN SHARE MODE</code></strong>) dopušta drugim transakcijama čitanje zaključanih redaka, ali blokira njihovu izmjenu ili brisanje dok trenutna transakcija ne završi."
+    },
+    {
+        id: 39,
+        points: 2.00,
+        text: "Transakcija vraća ime, prezime i plaću radnika koji pripadaju odjelu sa šifrom 10 i pri tome <strong>ne dopušta</strong> drugim sesijama / transakcijama <strong>izmjenu</strong> tih podataka <strong>kao ni čitanje istih</strong>. Koja od ponuđenih transakcija nudi rješenje zadatka?",
+        options: [
+            {
+                label: "a.",
+                code: `BEGIN WORK;
+  SELECT imeRadnik, prezimeRadnik, KoefPlaca*IznosOsnovice FROM radnik
+  WHERE sifOdjel= 10 LOCK FOR WRITE;
+COMMIT WORK;`
+            },
+            {
+                label: "b.",
+                code: `BEGIN WORK;
+  SELECT imeRadnik, prezimeRadnik, KoefPlaca*IznosOsnovice FROM radnik
+  WHERE sifOdjel= 10 FOR UPDATE;
+COMMIT WORK;`
+            },
+            {
+                label: "c.",
+                code: `BEGIN WORK;
+  SELECT imeRadnik, prezimeRadnik, KoefPlaca*IznosOsnovice FROM radnik
+  WHERE sifOdjel= 10 LOCK WRITE;
+COMMIT WORK;`
+            },
+            {
+                label: "d.",
+                code: `BEGIN WORK;
+  SELECT imeRadnik, prezimeRadnik, KoefPlaca*IznosOsnovice FROM radnik
+  WHERE sifOdjel= 10 LOCK IN UPDATE MODE;
+COMMIT WORK;`
+            },
+            { label: "e.", text: "Ne znam", isIdk: true }
+        ],
+        correct: 1,
+        explanation: "Ekskluzivno zaključavanje redaka postiže se klauzulom <strong><code>FOR UPDATE</code></strong>, čime se drugim transakcijama zabranjuje izmjena, kao i zaključavajuće čitanje tih redaka."
+    },
+    {
+        id: 40,
+        points: 1.00,
+        text: `Naredba
+        <pre class="sql-block">SELECT * FROM mjesto WHERE brojMjesto=20000 LOCK IN SHARE MODE;</pre>
+        primjer je:`,
+        options: [
+            { label: "a.", text: "Razine izolacije u n-torki" },
+            { label: "b.", text: "Granulacije zaključavanja atributa" },
+            { label: "c.", text: "Dohvata podataka iz pogleda" },
+            { label: "d.", text: "Granulacije zaključavanja nižih redova" },
+            { label: "e.", text: "Ne znam", isIdk: true }
+        ],
+        correct: 3,
+        explanation: "<code>LOCK IN SHARE MODE</code> uz uvjet u <code>WHERE</code> klauzuli zaključava samo odabrane retke tablice, što predstavlja <strong>granulaciju zaključavanja na razini redova (nižih redova)</strong>."
+    },
+    {
+        id: 41,
+        points: 3.00,
+        text: `U bazi <em>studenti</em> izraditi pogled uz korištenje CTE-a koji će po kolegijima prikazati sljedeće podatke: <strong>id kolegija, naziv kolegija, broj položenih ispita, min i max ocjenu iz kolegija (uzeti samo pozitivne ocjene)</strong>. Prikazati samo one kolegije koji su imali <strong>više od 3 pozitivna ispita</strong>. Sortirati po broju ispita <strong>padajući</strong>, i maksimalnoj ocjeni <strong>rastući</strong>.
+        <table class="result-table">
+            <thead>
+                <tr><th>id</th><th>naziv</th><th>br_ispita</th><th>min_ocj</th><th>max_ocj</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>31</td><td>Poslovno komuniciranje</td><td>8</td><td>2</td><td>5</td></tr>
+                <tr><td>18</td><td>Refrakcija i binokularni vid I</td><td>8</td><td>2</td><td>5</td></tr>
+                <tr><td>20</td><td>Pogon zrakoplova I</td><td>7</td><td>3</td><td>5</td></tr>
+                <tr><td>35</td><td>Mikroekonomija I</td><td>7</td><td>2</td><td>5</td></tr>
+                <tr><td>33</td><td>Osnove poduzetništva</td><td>7</td><td>2</td><td>5</td></tr>
+                <tr><td>40</td><td>Sredstva pomorskog prometa</td><td>6</td><td>2</td><td>5</td></tr>
+                <tr><td>12</td><td>Javna nabava</td><td>6</td><td>2</td><td>5</td></tr>
+                <tr><td>13</td><td>Ekonomika turizma</td><td>6</td><td>2</td><td>5</td></tr>
+                <tr><td>22</td><td>Mjera i integral</td><td>6</td><td>2</td><td>5</td></tr>
+                <tr><td>17</td><td>Anatomija i fiziologija oka</td><td>6</td><td>2</td><td>5</td></tr>
+                <tr><td>39</td><td>Tehnička mehanika 2</td><td>5</td><td>2</td><td>3</td></tr>
+                <tr><td>1</td><td>Baze podataka 2</td><td>5</td><td>2</td><td>4</td></tr>
+                <tr><td>41</td><td>Tereti u prometu</td><td>5</td><td>2</td><td>4</td></tr>
+            </tbody>
+        </table>
+        <pre class="sql-block">CREATE OR REPLACE VIEW kolegij_ocj AS
+WITH
+CTE_KOL AS
+________________________________________
+ORDER BY 3 DESC, 5;</pre>`,
+        options: [
+            {
+                label: "a.",
+                code: `(SELECT idKolegij, COUNT(*) AS br_ispita, MIN(ocjena) min_ocj, MAX(ocjena) max_ocj
+ FROM ocjene WHERE ocjena > 1 GROUP BY idKolegij HAVING count(*) > 3)
+SELECT k.id, k.naziv, ck.br_ispita, ck.min_ocj, ck.max_ocj
+FROM kolegiji k INNER JOIN CTE_KOL ck ON k.id = ck.idKolegij`
+            },
+            {
+                label: "b.",
+                code: `(SELECT idKolegij, COUNT(*) AS br_ispita, MIN(ocjena) min_ocj, MAX(ocjena) max_ocj
+ FROM ocjene WHERE ocjena > 1 GROUP BY idKolegij HAVING count(*) > 3)
+SELECT k.id, k.naziv, ck.br_ispita, ck.min_ocj, ck.max_ocj
+FROM kolegiji k INNER JOIN CTE_KOL ck ON k.id = ck.idKolegij
+WHERE br_ispita BETWEEN 5 AND 7`
+            },
+            {
+                label: "c.",
+                code: `SELECT idKolegij, COUNT(*) AS br_ispita, MIN(ocjena) min_ocj, MAX(ocjena) max_ocj
+FROM ocjene WHERE ocjena > 1 GROUP BY idKolegij HAVING count(*) > 3`
+            },
+            {
+                label: "d.",
+                code: `(SELECT idKolegij, COUNT(*) AS br_ispita, MIN(ocjena) min_ocj, MAX(ocjena) max_ocj
+ FROM ocjene)
+SELECT k.id, k.naziv, ck.br_ispita, ck.min_ocj, ck.max_ocj
+FROM kolegiji k INNER JOIN CTE_KOL ck ON k.id = ck.idKolegij
+WHERE ocjena > 1 AND br_ispita BETWEEN 5 AND 7
+GROUP BY idKolegij HAVING count(*) > 3`
+            },
+            { label: "e.", text: "Ne znam", isIdk: true }
+        ],
+        correct: 0,
+        explanation: "Opcija <strong>a</strong> definira CTE <code>CTE_KOL</code> u zagradama s uvjetima <code>ocjena > 1</code> i <code>HAVING count(*) > 3</code>, a zatim u glavnom <code>SELECT</code> upitu spaja <code>kolegiji</code> bez dodatnog filtriranja <code>BETWEEN 5 AND 7</code> (koje ide tek pri kasnijem pozivu pogleda)."
+    },
+    {
+        id: 42,
+        points: 2.00,
+        text: `Neka su definirane relacije prema tablici, uz dodatna pravila:<br>
+        <code>relacija r – ID_radnika (PK), podružnica (FK)</code><br>
+        <code>relacija s – podružnica (PK)</code>
+        <div class="tables-flex">
+            <table class="result-table">
+                <thead><tr><th colspan="4">relacija r</th></tr><tr><th>ID_radnika</th><th>ime</th><th>prezime</th><th>podružnica</th></tr></thead>
+                <tbody>
+                    <tr><td>982</td><td>Jakov</td><td>Babić</td><td>NULL</td></tr>
+                    <tr><td>983</td><td>Branko</td><td>Krsnik</td><td>321</td></tr>
+                    <tr><td>984</td><td>Jelena</td><td>Božić</td><td>283</td></tr>
+                    <tr><td>986</td><td>Pavao</td><td>Modri</td><td>101</td></tr>
+                </tbody>
+            </table>
+            <table class="result-table">
+                <thead><tr><th colspan="3">relacija s</th></tr><tr><th>podružnica</th><th>mjesto</th><th>adresa</th></tr></thead>
+                <tbody>
+                    <tr><td>101</td><td>Sisak</td><td>Hribarov prilaz 23</td></tr>
+                    <tr><td>283</td><td>Požega</td><td>Gundulićeva 77</td></tr>
+                    <tr><td>231</td><td>Zagreb</td><td>Matoševa 89</td></tr>
+                    <tr><td>177</td><td>Šibenik</td><td>Ninska 1</td></tr>
+                </tbody>
+            </table>
+        </div>
+        Promjenom vrijednosti atributa <code>podružnica</code> za Jakova Babića na vrijednost <code>321</code>:`,
+        options: [
+            { label: "a.", text: "Ispravilo bi se narušeni referencijski integritet" },
+            { label: "b.", text: "I dalje bi ostala pogreška entitetskog integriteta" },
+            { label: "c.", text: "I dalje bi ostala pogreška referencijskog integriteta" },
+            { label: "d.", text: "Ispravio bi se narušeni entitetski integritet" },
+            { label: "e.", text: "Ne znam", isIdk: true }
+        ],
+        correct: 2,
+        explanation: "Vrijednost <code>NULL</code> u stranom ključu nije pogreška, ali vrijednost <code>321</code> (koju već ima Branko Krsnik) ne postoji u primarnom ključu <code>relacije s</code>, stoga <strong>i dalje bi ostala pogreška referencijskog integriteta</strong>."
+    },
+    {
+        id: 43,
+        points: 2.00,
+        text: `Što će vratiti slijedeći SELECT upit?
+        <pre class="sql-block">SELECT IFNULL(NULLIF(2,1),0);</pre>`,
+        options: [
+            { label: "a.", text: "0" },
+            { label: "b.", text: "2" },
+            { label: "c.", text: "NULL" },
+            { label: "d.", text: "1" },
+            { label: "e.", text: "Ne znam", isIdk: true }
+        ],
+        correct: 1,
+        explanation: "<code>NULLIF(2, 1)</code> vraća prvi argument (<code>2</code>) jer 2 i 1 nisu jednaki. Zatim <code>IFNULL(2, 0)</code> vraća <strong><code>2</code></strong> jer prvi argument nije <code>NULL</code>."
+    },
+    {
+        id: 44,
+        points: 2.00,
+        text: `Koje od ponuđenih je rješenje zadatka?<br><br>
+        Napisati funkciju koja će za zadanu šifru radnika ispisati njegovo ime i prezime (spojeno) te koliko je naloga izvršio.`,
+        options: [
+            {
+                label: "a.",
+                code: `DELIMITER //
+DROP FUNCTION IF EXISTS brojiNaloge //
+CREATE FUNCTION brojiNaloge(zadaniRadnik INT) RETURNS VARCHAR(50)
+DETERMINISTIC
+BEGIN
+    DECLARE br INT DEFAULT NULL;
+    DECLARE ime_prez VARCHAR(50) DEFAULT NULL;
+    SELECT COUNT(*), CONCAT(r.imeRadnik,' ', r.prezimeRadnik) INTO br, ime_prez
+        FROM radnik r NATURAL JOIN nalog n
+        WHERE r.sifradnik=zadaniRadnik;
+    RETURN concat(ime_prez,' ', br);
+END//
+DELIMITER ;`
+            },
+            {
+                label: "b.",
+                code: `DELIMITER //
+DROP FUNCTION IF EXISTS brojiNaloge //
+CREATE FUNCTION brojiNaloge(zadaniRadnik INT) RETURNS VARCHAR(50)
+DETERMINISTIC
+BEGIN
+    DECLARE br INT DEFAULT NULL;
+    DECLARE ime_prez VARCHAR(50) DEFAULT NULL;
+    SELECT COUNT(*), CONCAT(r.imeRadnik,' ', r.prezimeRadnik) INTO br, ime_prez
+        FROM radnik r NATURAL JOIN nalog n
+        WHERE r.sifradnik=zadaniRadnik;
+    RETURN concat(ime_prez,' ', 'br');
+END//
+DELIMITER ;`
+            },
+            {
+                label: "c.",
+                code: `DELIMITER //
+DROP FUNCTION IF EXISTS brojiNaloge //
+CREATE FUNCTION brojiNaloge(zadaniRadnik INT) RETURNS VARCHAR(50)
+DETERMINISTIC
+BEGIN
+    DECLARE br INT DEFAULT NULL;
+    DECLARE ime_prez VARCHAR(50) DEFAULT NULL;
+    SELECT COUNT(*), CONCAT(r.imeRadnik,' ', r.prezimeRadnik) INTO br, ime_prez
+        FROM radnik r NATURAL JOIN nalog n
+        WHERE r.sifradnik=zadaniRadnik;
+    RETURN ime_prez, br;
+END//
+DELIMITER ;`
+            },
+            {
+                label: "d.",
+                code: `DELIMITER //
+DROP FUNCTION IF EXISTS brojiNaloge //
+CREATE FUNCTION brojiNaloge(zadaniRadnik INT) RETURNS VARCHAR(50)
+BEGIN
+    DECLARE br INT DEFAULT NULL;
+    DECLARE ime_prez VARCHAR(50) DEFAULT NULL;
+    SELECT COUNT(*), CONCAT(r.imeRadnik,' ', r.prezimeRadnik) INTO br, ime_prez
+        FROM radnik r NATURAL JOIN nalog n
+        WHERE r.prezimeRadnik =zadaniRadnik;
+    RETURN concat(ime_prez,' ', br);
+END//
+DELIMITER ;`
+            },
+            { label: "e.", text: "Ne znam", isIdk: true }
+        ],
+        correct: 0,
+        explanation: "Opcija <strong>a</strong> ispravno filtrira prema <code>r.sifradnik = zadaniRadnik</code> i spaja varijable <code>ime_prez</code> i <code>br</code> funkcijom <code>CONCAT</code> (u opciji b je <code>'br'</code> pod navodnicima kao tekst, c vraća dvije vrijednosti, a d uspoređuje prezime sa šifrom)."
+    },
+    {
+        id: 45,
+        points: 3.00,
+        text: `Što će ispisati naredba
+        <pre class="sql-block">CALL fibonacci(10);</pre>
+        ako je procedura <code>fibonacci</code> definirana kao:
+        <pre class="sql-block">DELIMITER //
+DROP PROCEDURE IF EXISTS fibonacci //
+CREATE PROCEDURE fibonacci(i_numOfNumbers INT)
+BEGIN
+  DECLARE i INT DEFAULT 2;
+  DECLARE trenutniBroj BIGINT DEFAULT 1;
+  DECLARE prosliBroj BIGINT DEFAULT 1;
+  DECLARE niz BLOB DEFAULT '1 1';
+
+  WHILE i < i_numOfNumbers DO
+    SET trenutniBroj = trenutniBroj + prosliBroj;
+    SET prosliBroj = trenutniBroj - prosliBroj;
+    SET i = i + 1;
+    SET niz = CONCAT(niz,' ',trenutniBroj);
+  END WHILE;
+
+  IF i_numOfNumbers = 0 THEN
+    SET niz = ' ';
+  ELSEIF i_numOfNumbers = 1 THEN
+    SET niz = '1';
+  END IF;
+
+  SELECT niz AS FibonnacijevNiz;
+END //
+DELIMITER ;</pre>`,
+        options: [
+            { label: "a.", text: "1 1 2 3 5 8 13 21 34 55" },
+            { label: "b.", text: "1 1 2 3 5 8" },
+            { label: "c.", text: "1" },
+            { label: "d.", text: "1 2 3 5 8 13 21 34 55" },
+            { label: "e.", text: "1 2 3 5 8 13 21 34 55 89" },
+            { label: "f.", text: "pogrešku" },
+            { label: "g.", text: "1 2 3 5 8" },
+            { label: "h.", text: "Ne znam", isIdk: true }
+        ],
+        correct: 0,
+        explanation: "<code>niz</code> počinje s prva dva broja <code>'1 1'</code> (<code>i = 2</code>), a petlja <code>WHILE i < 10</code> izvršava se još 8 puta i dodaje sljedećih 8 Fibonaccijevih brojeva, što ukupno daje prvih 10 brojeva niza: <strong><code>1 1 2 3 5 8 13 21 34 55</code></strong>."
+    }
+];
+
+let startTimestamp = new Date();
+let timerInterval = null;
+let isSubmitted = false;
+
+function formatDateHr(date) {
+    const days = ['nedjelja', 'ponedjeljak', 'utorak', 'srijeda', 'četvrtak', 'petak', 'subota'];
+    const months = ['siječnja', 'veljače', 'ožujka', 'travnja', 'svibnja', 'lipnja', 'srpnja', 'kolovoza', 'rujna', 'listopada', 'studenoga', 'prosinca'];
+    const pad = n => n.toString().padStart(2, '0');
+    return `${days[date.getDay()]}, ${date.getDate()}. ${months[date.getMonth()]} ${date.getFullYear()}., ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
+function startTimer() {
+    startTimestamp = new Date();
+    document.getElementById('startTime').textContent = formatDateHr(startTimestamp);
+    if (timerInterval) clearInterval(timerInterval);
+    timerInterval = setInterval(() => {
+        if (isSubmitted) return;
+        const diff = Math.floor((new Date() - startTimestamp) / 1000);
+        const mins = Math.floor(diff / 60).toString().padStart(2, '0');
+        const secs = (diff % 60).toString().padStart(2, '0');
+        document.getElementById('timerDisplay').textContent = `Vrijeme: ${mins}:${secs}`;
+    }, 1000);
+}
+
+function renderQuiz() {
+    const container = document.getElementById('quizContainer');
+    container.innerHTML = '';
+
+    questions.forEach((q) => {
+        const row = document.createElement('div');
+        row.className = 'question-row';
+        row.id = `q-row-${q.id}`;
+
+        const infoHtml = `
+            <div class="q-info">
+                <div>
+                    <h3>Pitanje <span class="q-num">${q.id}</span></h3>
+                    <div class="q-status" id="status-${q.id}">Nije još odgovoreno</div>
+                </div>
+                <div class="q-points" id="points-${q.id}">Broj bodova od ${q.points.toFixed(2).replace('.', ',')}</div>
+            </div>
+        `;
+
+        let optionsHtml = '<div class="options-list">';
+        q.options.forEach((opt, oIdx) => {
+            const innerContent = opt.code
+                ? `<strong>${opt.label}</strong><pre class="sql-block">${escapeHtml(opt.code)}</pre>`
+                : `<strong>${opt.label}</strong> ${opt.text}`;
+
+            optionsHtml += `
+                <label class="option-item" id="opt-${q.id}-${oIdx}">
+                    <input type="radio" name="q_${q.id}" value="${oIdx}" onchange="markAnswered(${q.id})">
+                    <div class="option-body">${innerContent}</div>
+                </label>
+            `;
+        });
+        optionsHtml += '</div>';
+
+        const contentHtml = `
+            <div class="q-content">
+                <div class="q-text">${q.text}</div>
+                <span class="prompt-label">Odaberite jedan odgovor:</span>
+                ${optionsHtml}
+                <div class="feedback-box" id="feedback-${q.id}"></div>
+            </div>
+        `;
+
+        row.innerHTML = infoHtml + contentHtml;
+        container.appendChild(row);
+    });
+}
+
+function escapeHtml(str) {
+    return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function markAnswered(qId) {
+    if (isSubmitted) return;
+    document.getElementById(`status-${qId}`).textContent = "Odgovor spremljen";
+}
+
+function submitQuiz() {
+    if (isSubmitted) return;
+    isSubmitted = true;
+    clearInterval(timerInterval);
+
+    const endTimestamp = new Date();
+    const diffSec = Math.floor((endTimestamp - startTimestamp) / 1000);
+    const mins = Math.floor(diffSec / 60);
+    const secs = diffSec % 60;
+
+    const useNegative = document.getElementById('negativeMarking').checked;
+    let totalScore = 0;
+    let maxScore = 0;
+
+    questions.forEach(q => {
+        maxScore += q.points;
+        const selected = document.querySelector(`input[name="q_${q.id}"]:checked`);
+        const statusEl = document.getElementById(`status-${q.id}`);
+        const pointsEl = document.getElementById(`points-${q.id}`);
+        const feedbackEl = document.getElementById(`feedback-${q.id}`);
+
+        document.querySelectorAll(`input[name="q_${q.id}"]`).forEach(inp => inp.disabled = true);
+
+        const correctOptEl = document.getElementById(`opt-${q.id}-${q.correct}`);
+        correctOptEl.classList.add('correct-answer');
+
+        let earned = 0;
+        if (!selected) {
+            statusEl.textContent = "Nije odgovoreno";
+            feedbackEl.className = "feedback-box feedback-neutral";
+            feedbackEl.innerHTML = `Niste odabrali odgovor. ${q.explanation}`;
+        } else {
+            const val = parseInt(selected.value, 10);
+            const chosenOpt = q.options[val];
+            statusEl.textContent = "Završeno";
+
+            if (val === q.correct) {
+                earned = q.points;
+                feedbackEl.className = "feedback-box feedback-correct";
+                feedbackEl.innerHTML = `<strong>Vaš odgovor je točan!</strong><br>${q.explanation}`;
+            } else if (chosenOpt.isIdk) {
+                earned = 0;
+                feedbackEl.className = "feedback-box feedback-neutral";
+                feedbackEl.innerHTML = `Odabrali ste "Ne znam" (0 bodova).<br>${q.explanation}`;
+            } else {
+                earned = useNegative ? -(q.points * 0.25) : 0;
+                document.getElementById(`opt-${q.id}-${val}`).classList.add('wrong-answer');
+                feedbackEl.className = "feedback-box feedback-wrong";
+                feedbackEl.innerHTML = `<strong>Vaš odgovor nije točan.</strong><br>${q.explanation}`;
+            }
+        }
+
+        totalScore += earned;
+        pointsEl.textContent = `Broj bodova: ${earned.toFixed(2).replace('.', ',')} od ${q.points.toFixed(2).replace('.', ',')}`;
+        feedbackEl.style.display = "block";
+    });
+
+    const pct = Math.max(0, (totalScore / maxScore) * 100).toFixed(1).replace('.', ',');
+    document.getElementById('quizState').textContent = "Završeno";
+    document.getElementById('elapsedTime').textContent = `${mins} min ${secs} s`;
+    document.getElementById('finalGrade').innerHTML = `<strong>${totalScore.toFixed(2).replace('.', ',')} od maksimalno ${maxScore.toFixed(2).replace('.', ',')} (${pct}%)</strong>`;
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetQuiz() {
+    isSubmitted = false;
+    document.getElementById('quizState').textContent = "U tijeku";
+    document.getElementById('elapsedTime').textContent = "-";
+    document.getElementById('finalGrade').textContent = "Još nije ocijenjeno (Maksimalno 78,00 bodova — 45 pitanja)";
+    renderQuiz();
+    startTimer();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+renderQuiz();
+startTimer();
+</script>
+</body>
+</html>
